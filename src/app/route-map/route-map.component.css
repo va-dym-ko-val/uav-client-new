@@ -1,0 +1,164 @@
+.route-map-section {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+}
+
+.interactive-map {
+  height: 100%;
+  width: 100%;
+}
+
+.map-header {
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+/* Toggle section */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--black-blue);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--black-blue);
+  cursor: pointer;
+  outline: 2px solid var(--black-blue) !important;
+  outline-offset: -2px;
+}
+
+/* UAV dropdown section */
+.uav-dropdown {
+  display: flex;
+  align-items: center;
+  background-color: var(--light-blue);
+  border-radius: 9999px;
+  padding: 4px 10px;
+  gap: 8px;
+}
+
+.uav-label {
+  color: var(--black-blue);
+  font-size: 14px;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+  min-width: 100px !important;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  color: var(--black-blue);
+}
+
+.filters {
+  display: flex;
+  align-items: right;
+  justify-content: right;
+  width: 87%;
+  gap: 16px;
+  padding-top: 5px;
+  font-size: 12px !important;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown input[type="checkbox"] {
+  display: none;
+}
+
+/* Dropdown visible button */
+.dropdown-label {
+  display: flex;
+  align-items: center;
+  background-color: var(--light-blue);
+  border-radius: 9999px;
+  padding: 4px 10px;
+  gap: 8px;
+  color: var(--black-blue);
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  color: var(--black-blue);
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: 120%;
+  right: 0;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 8px 0;
+  display: none;
+  min-width: 120px;
+  z-index: 10;
+}
+
+.dropdown-menu label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #281212;
+}
+
+.dropdown-menu label:hover:not(.uav-item-chosen) {
+  background-color: #f3f4f6;
+}
+
+.dropdown-menu input {
+  accent-color: var(--black-blue);
+}
+
+/* Show menu when checkbox is checked */
+.dropdown input:checked + .dropdown-label + .dropdown-menu {
+  display: block;
+}
+
+.uav-item-chosen {
+  background-color: var(--light-blue);
+}

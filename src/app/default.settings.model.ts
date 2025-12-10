@@ -1,0 +1,1 @@
+export const DEFAULT_SYMBOL_SIZE: number = 16;

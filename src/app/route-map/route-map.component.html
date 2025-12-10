@@ -1,0 +1,44 @@
+<div class="route-map-section">
+  <div class="map-header">
+    <div class="title">
+      <h1>Мапа цілей</h1>
+    </div>
+    <div class="filters" >
+      <label class="toggle" (click)="updateHideNotIncludedObjects()">
+        <input type="checkbox">
+        <span>Сховати невключені цілі</span>
+      </label>
+
+    <div class="dropdown">
+      <input type="checkbox" id="dropdown-toggle">
+      <label for="dropdown-toggle" class="dropdown-label">
+        <span class="uav-label">UAVs</span>
+        <div class="dots" *ngIf="!oneMoreTime">
+          <span class="dot" *ngFor="let uav of uavsToShowResultsFor; let i = index" [ngStyle]="{'background-color': uav.color.toHexString()}"></span>
+          <span *ngFor="let uav of uavs; let i = index" [ngStyle]="{'background-color': uav.color}"></span>
+        </div>
+        <div class="dots" *ngIf="oneMoreTime">
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+          <path d="M6 9l6 6 6-6" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </label>
+
+      <div class="dropdown-menu">
+        <label *ngFor="let uav of uavs; let i = index" (click)="chooseUAV(uav)" [ngClass]="{'uav-item-chosen': isUavChosenToShow(uav) }">
+                    <span class="dot" [ngStyle]="{'background-color': uav.color.toHexString()}"></span><input type="checkbox" (click)="$event.stopPropagation()">{{uav.name}}
+        </label>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="interactive-map">
+    <app-scatter
+      [initialData]="points"
+      [activeUav]="activeUav"
+      [hideNotIncludedObjects]="hideNotIncludedObjects"
+      [uavsToShowResultsFor]="uavsToShowResultsFor"
+      (mapPointsUpdated)="notifyAboutPointsUpdate($event)"
+    ></app-scatter>
+  </div>
+</div>

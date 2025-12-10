@@ -1,0 +1,71 @@
+<div class="add-figure"
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragHandle>
+  <form [formGroup]="form" class="add-figure-form">
+    <div class="figure-type-select">
+      <div>
+        <mat-select
+          formControlName="figure"
+          panelClass="figure-select-mat"
+          (mousedown)="$event.stopPropagation()"
+          (touchstart)="$event.stopPropagation()"
+          >
+          <mat-select-trigger class="mat-figure-main-label">
+            <img src="../../../assets/imgs/{{figureImageName[data.figure]}}.png" class="select-figure-image">
+            &nbsp;{{ figureName[data.figure] }}
+          </mat-select-trigger>
+
+            <mat-option value="circle" class="mat-figure-option" [disabled]="isFigureTypeDisabled(Figure.Target)">
+              <img src="../../../assets/imgs/target.png" class="select-figure-image">
+              Ціль
+            </mat-option>
+            <mat-option value="triangle-start" class="mat-figure-option" [disabled]="isFigureTypeDisabled(Figure.Start)">
+              <img src="../../../assets/imgs/start.png" class="select-figure-image">
+              Старт
+            </mat-option>
+            <mat-option value="diamond" class="mat-figure-option" [disabled]="isFigureTypeDisabled(Figure.Service)">
+              <img src="../../../assets/imgs/service.png" class="select-figure-image">
+              Сервіс
+            </mat-option>
+            <mat-option value="triangle-finish" class="mat-figure-option" [disabled]="isFigureTypeDisabled(Figure.Finish)">
+              <img src="../../../assets/imgs/finish.png" class="select-figure-image">
+              Фініш
+            </mat-option>
+          </mat-select>
+      </div>
+      <div class="dialog-icon-section">
+        <i
+          class="fa-solid fa-xmark dialog-icon"
+          (click)="close()"
+        ></i>
+      </div>
+    </div>
+
+    <div class="add-figure-input">
+      <div class="input-section">X <input
+        type="number"
+        formControlName="x"
+        id="1"
+        (mousedown)="$event.stopPropagation()"
+        (touchstart)="$event.stopPropagation()"
+      ></div>
+    </div>
+
+    <div class="add-figure-input">
+      <div class="input-section">Y <input
+        type="number"
+        formControlName="y"
+        id="2"
+        (mousedown)="$event.stopPropagation()"
+        (touchstart)="$event.stopPropagation()"
+      ></div>
+      <div class="dialog-icon-section">
+        <i
+          class="fa-solid fa-trash dialog-icon"
+          (click)="delete()"
+        ></i>
+      </div>
+    </div>
+  </form>
+</div>

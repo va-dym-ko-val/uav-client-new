@@ -1,0 +1,146 @@
+@import '../../../assets/css/variables.css';
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+.add-figure {
+  display: flex;
+  flex-direction: column;
+  cursor: grab;
+  height: 100%;
+  color: var(--black-grey);
+  align-items: center;
+  justify-content: center;
+}
+
+.add-figure-form {
+  display: flex;
+  flex-direction: column;
+  width: 75%;
+}
+
+.add-figure mat-select, input {
+  height: 20px;
+}
+
+.add-figure mat-select {
+  width: 100px;
+  height: 30px;
+  font-weight: 600 !important;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.add-figure input {
+  width: 70px;
+  background-color: var(--white);
+
+  &:hover {
+    cursor: text;
+  }
+}
+
+.figure-type-select {
+  margin-bottom: 15px;
+}
+
+.add-figure-form mat-select, input {
+  cursor: default;
+  color: var(--black-grey);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.figure-type-select mat-select {
+  font-weight: 600 !important;
+}
+
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #E1ECFA;
+  box-shadow: 1px 0px 10px 2px rgba(80,82,82,0.05) !important;
+  border-radius: 25px !important;
+}
+
+mat-select {
+  background-color: transparent;
+  border: none;
+  outline: 0;
+}
+
+.dialog-icon-section {
+  color: var(--black-grey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 25px;
+}
+
+.dialog-icon:hover {
+  cursor: pointer;
+  color: var(--black-blue);
+}
+
+.add-figure-input, .figure-type-select {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between !important;
+  align-items: center;
+}
+
+option {
+  padding-left: 24px; /* space for icon */
+  background-repeat: no-repeat;
+  background-size: 16px;
+  background-position: 4px center;
+  background-image: url('../../../assets/imgs/target.png');
+}
+
+.figure-select-mat {
+  width: 120px !important;
+}
+
+.select-figure-image {
+  width: 17px;
+  height: 17px;
+  margin-right: 5px;
+  margin-top: 3.5px;
+}
+
+.mat-figure-main-label {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+::ng-deep .mat-mdc-select-panel {
+  border-radius: 7px !important;
+  min-width: 110px !important;
+  box-shadow: 1px 0px 10px 2px rgba(80,82,82,0.05) !important;
+}
+
+::ng-deep .mat-mdc-option {
+  color: var(--black-grey) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  min-height: 15px !important;
+  padding: 5px 10px !important;
+}
+
+::ng-deep mat-pseudo-checkbox {
+  display: none !important;
+}
+
+::ng-deep .mat-mdc-select.mat-mdc-select-disabled .mat-mdc-select-arrow-wrapper {
+  display: none !important;
+}
+
+
+.add-figure-form.ng-invalid .add-figure-input .input-section input{
+  border-color: red !important;
+
+  &:focus {
+    border-color: red !important;
+  }
+}

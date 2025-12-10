@@ -1,0 +1,1 @@
+export type UpdateAction = 'delete' | 'add' | 'edit' | 'select';

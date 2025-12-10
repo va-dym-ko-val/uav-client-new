@@ -1,0 +1,94 @@
+.progress-bar {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 100%;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: row;
+  width: 30%;
+  position: relative;
+}
+
+.progress-item:first-child {
+  width: 4%;
+}
+
+.bar-stage {
+  display: flex;
+  flex-direction: column;
+  padding-left: 20px;
+  align-items: center;
+  padding-top: 30px;
+}
+
+.bar-stage-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  justify-content: center;
+}
+
+.circle-stage-icon {
+  width: 18.2px;
+  height: 15.5px;
+  padding-left: 3px;
+}
+
+.bar-line-section {
+  height: 50%;
+  width: 100%;
+  padding-top: 15px;
+}
+
+.bar-stage-name {
+  position: absolute;
+  width: 100px;
+  right: -45px;
+  text-align: center;
+  bottom: 23px;
+}
+
+.bar-stage-name h3 {
+  line-height: 1.2;
+}
+
+.progress-item--completed .bar-stage-circle {
+  background-color: var(--black-blue);
+}
+.progress-item--completed .circle-stage-icon {
+  color: var(--white);
+}
+.progress-item--completed .bar-line-section {
+  border-bottom: 2px solid var(--black-blue);
+}
+.progress-item--completed:first-child .bar-line-section {
+  display: none;
+}
+
+
+.progress-item--current .bar-stage-circle {
+  background-color: var(--black-blue);
+}
+.progress-item--current .circle-stage-icon {
+  color: var(--black-blue);
+}
+.progress-item--current .bar-line-section {
+  border-bottom: 2px solid var(--black-blue);
+}
+
+.progress-item--default .bar-stage-circle {
+  background-color: var(--light-blue);
+}
+.progress-item--default .circle-stage-icon {
+  color: var(--light-blue);
+}
+.progress-item--default .bar-line-section {
+  border-bottom: 2px dashed var(--black-blue);
+  opacity: 0.4;
+}
+.progress-item--default .bar-stage-name h3 {
+  opacity: 0.6;
+}

@@ -1,0 +1,250 @@
+.uav-list-section {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0 10px;
+}
+
+.list-header {
+  display: flex;
+  flex-direction: row;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  justify-content: space-between;
+}
+
+.interactive-list {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  height: 100%;
+  overflow: auto;
+  border-radius: 15px;
+  padding: 20px 0 5px 0;
+  min-height: 515px;
+}
+
+.uav-item {
+  display: flex;
+  flex-direction: column;
+  min-height: 100px;
+  padding: 15px 20px;
+  margin: 10px 0 10px 0;
+  border-left: 5px solid transparent;
+
+  &:hover {
+    cursor: pointer;
+    font-weight: 600;
+    background-color: var(--light-blue);
+    border-left: 5px solid var(--black-blue);
+
+    .uav-name-input {
+      font-weight: 600;
+    }
+
+    .uav-item-settings .uav-settings-name h3 {
+      font-weight: 600;
+    }
+  }
+}
+
+.uav-item-selected {
+  background-color: var(--light-blue);
+  border-left: 5px solid var(--black-blue);
+  font-weight: 600;
+
+    .uav-name-input {
+      font-weight: 600;
+    }
+
+    &:hover {
+      cursor: default;
+    }
+
+    .uav-item-settings .uav-settings-name h3 {
+      font-weight: 600;
+    }
+}
+
+.uav-item-line:not(:last-child) {
+  border: none;
+  border-top: 2px solid var(--lighter-grey);
+  margin: 5px 0;
+}
+
+.uav-item-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 23px;
+  margin-bottom: 20px;
+}
+
+.uav-color-name-section {
+  display: flex;
+  flex-direction: row;
+}
+
+.uav-name {
+  text-align: left;
+  padding-left: 10px;
+  padding-top: 3px;
+}
+
+.uav-item-settings {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+
+  &:not(:last-child) {
+  margin-bottom: 7px;
+}
+}
+
+.no-uavs-title-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.color-picker {
+  border: none;
+  width: 21.5px;
+  height: 22px;
+  border-radius: 100%;
+  top: -100px;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.uav-delete-icon {
+  padding-top: 3px;
+}
+
+.uav-delete-icon i {
+  color: var(--black-grey);
+  font-size: 16px;
+
+  &:hover {
+    cursor: pointer;
+    color: var(--black-blue)
+  }
+}
+
+.uav-name-input {
+  height: 23px;
+  width: 100%;
+  font-size: 16px;
+
+  &:hover {
+    cursor: text;
+  }
+}
+
+.uav-settings-name {
+  width: 90%;
+  line-height: 25px;
+}
+
+.uav-settings-field {
+  width: 10%;
+  min-width: 60px;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  background-color: var(--black-grey);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--black-grey);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-track {
+  box-shadow: none;
+  background-color: var(--light-grey);
+  border-radius: 5px;
+}
+
+.add-uav-button {
+  height: 35px;
+  background-color: var(--light-blue);
+  border: none;
+  padding: 0 18px;
+  border-radius: 10px;
+  width: 108px;
+
+  & h2 {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: var(--black-blue);
+  }
+
+  &:hover {
+    cursor: pointer;
+
+    h2 {
+       font-weight: 600 !important;
+    }
+  }
+}
+
+::ng-deep mat-form-field .mat-mdc-icon-button {
+  width: 21.5px !important;
+  height: 22px !important;
+}
+
+::ng-deep mat-form-field .mat-mdc-form-field-infix {
+  display: none !important;
+}
+
+::ng-deep mat-form-field .mat-mdc-text-field-wrapper {
+  padding: 0 !important;
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+::ng-deep mat-form-field .mat-mdc-form-field-icon-suffix {
+  padding: 0 !important;
+  border: none !important;
+  width: 21.5px !important;
+  height: 22px !important;
+  border-radius: 100% !important;
+
+  &:hover {
+    cursor: pointer !important;
+  }
+}
+
+::ng-deep mat-form-field .mat-icon {
+  display: none !important;
+}
+
+
+::ng-deep mat-form-field .mdc-line-ripple {
+  display: none !important;
+}
+
+.error-field-validation-section {
+  min-height: 12px !important;
+}
+
+.validation-text h3 {
+  color: red;
+  line-height: 8px !important;
+  font-size: 10px !important;
+}
+
+input.ng-touched.ng-invalid {
+  border-color: red;
+  color: red;
+}
+
+.uav-item-view-mode {
+  border-bottom: 1px solid var(--black-grey);
+}

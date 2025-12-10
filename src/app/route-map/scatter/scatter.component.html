@@ -1,0 +1,12 @@
+<div class="figure-wrapper">
+  <div
+    echarts
+    [options]="options"
+    (chartInit)="onChartInit($event)"
+    (click)="openDefaultItemPopUp($event)"
+    (chartClick)="openExistingItemPopUp($event)"
+    [style.width]="width"
+    [style.height]="height"
+    class="chart"
+  ></div>
+</div>

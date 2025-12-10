@@ -1,0 +1,59 @@
+<div class="statistics-total">
+  <div class="stat-block biggest-stat-block">
+    <div class="stat-block-label">
+      <h3>Всього</h3>
+    </div>
+     <div class="stat-block-info">
+      <div class="stat-block-info-item" style="padding-right: 25px">
+        <h3>Зафіксовано цілей: </h3>
+        <span class="stat-result-item"><h3>{{ coveredTargetsTotal }} / {{ totalTargetsInitial }}</h3></span>
+        <h3> ({{coveredTargetsTotal / totalTargetsInitial * 100 | number : '1.0-2' }}%) </h3>
+      </div>
+      <div class="stat-block-info-item" *ngFor="let uavResult of coveredTargets">
+        <span class="stat-result-item-color" [ngStyle]="{'background-color': uavResult.uav.color.toHexString()}"></span>
+        <h3>{{uavResult.targets.length}}</h3>
+      </div>
+    </div>
+  </div>
+   <div class="stat-block small-stat-block">
+    <div class="stat-block-label">
+      <h3>Найдовший маршрут</h3>
+    </div>
+     <div class="stat-block-info">
+      <div class="stat-block-info-item">
+        <span class="stat-result-item-color" [ngStyle]="{'background-color': longestRouteUav.color.toHexString()}"></span>
+        <h3>{{ longestRouteUav.name }} </h3>
+        <span class="stat-result-item"><h3>{{ longestRouteLength | number : '1.0-2' }}</h3></span>
+      </div>
+    </div>
+  </div>
+  <div class="stat-block small-stat-block">
+    <div class="stat-block-label">
+      <h3>Найкоротший маршрут</h3>
+    </div>
+      <div class="stat-block-info">
+      <div class="stat-block-info-item">
+        <span class="stat-result-item-color" [ngStyle]="{'background-color': shortestRouteUav.color.toHexString()}"></span>
+        <h3>{{ shortestRouteUav.name }} </h3>
+        <span class="stat-result-item"><h3>{{ shortestRouteLength | number : '1.0-2' }}</h3></span>
+      </div>
+    </div>
+  </div>
+   <div class="stat-block mid-stat-block">
+    <div class="stat-block-label">
+      <h3>Не включено</h3>
+    </div>
+     <div class="stat-block-info">
+      <div class="stat-block-info-item">
+        <img src="../../../assets/imgs/target.png" class="select-figure-image">
+        <span class="stat-result-item"><h3>{{ totalTargetsInitial - coveredTargetsTotal }}</h3></span>
+         <h3> ({{ (totalTargetsInitial - coveredTargetsTotal) / totalTargetsInitial * 100 | number : '1.0-2' }}%) </h3>
+      </div>
+      <div class="stat-block-info-item">
+        <img src="../../../assets/imgs/service.png" class="select-figure-image">
+        <span class="stat-result-item"><h3>{{ totalServicesInitial - coveredServicesTotal }}</h3></span>
+         <h3> ({{ (totalServicesInitial - coveredServicesTotal) / totalServicesInitial * 100 | number : '1.0-2' }}%) </h3>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Moderustic';
+}
+
+html, 
+body {
+  width: 100%;
+  height: 100%;
+}
+
+h1, h2, h3 {
+  color: var(--black-grey);
+  margin: 0 !important;
+}
+
+h1 {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+}
+
+h2 {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+h3 {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+input {
+  color: var(--black-grey) !important;
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  border: none;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:focus {
+    outline-width: 1px;
+    outline-color: var(--black-grey);
+  }
+}
+
+.uav-field .mat-mdc-form-field-icon-suffix {
+  background-color: var(--uav-color) !important;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.uav-settings-field input, .add-figure-input input {
+  font-size: 12px !important;
+  border: 2px solid var(--black-blue);
+  border-radius: 15px;
+  padding: 1px 4px;
+  min-width: 60px;
+  text-align: center;
+}

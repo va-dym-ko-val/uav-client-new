@@ -1,0 +1,103 @@
+<div class="uav-list-section">
+  <div class="list-header">
+     <div class="title">
+      <h1>БПЛА</h1>
+    </div>
+    <div class="add-button-section">
+      <button
+        class="add-uav-button"
+        (click)="addDefaultUav()"
+        *ngIf="!viewMode"
+      >
+        <h2><i class="fa-solid fa-plus"></i> Додати</h2>
+      </button>
+    </div>
+  </div>
+  <div class="interactive-list">
+    @for (uav of uavs; track uav.id) {
+      <div
+        class="uav-item"
+        (click)="selectUav(uav, $event)"
+        [ngClass]="{'uav-item-selected': selectedUav.id == uav.id }"
+      >
+        <div class="uav-item-header">
+          <div class="uav-color-name-section">
+             <div class="color-picker-section">
+                <mat-form-field
+                  appearance="fill"
+                  class="uav-field"
+                  [style.--uav-color]="uav.color.toHexString()">
+                  <input matInput [ngxMatColorPicker]="picker" [(ngModel)]="uav.color">
+                  <ngx-mat-color-toggle matSuffix [for]="picker"></ngx-mat-color-toggle>
+                  <ngx-mat-color-picker #picker></ngx-mat-color-picker>
+                </mat-form-field>
+            </div>
+            <div class="uav-name">
+              <input type="text" [(ngModel)]="uav.name" class="uav-name-input" [disabled]="viewMode">
+            </div>
+          </div>
+          <div class="uav-delete-icon">
+            <i
+              class="fa-solid fa-trash"
+              (click)="deleteUav(uav)"
+              *ngIf="!viewMode"
+            ></i>
+          </div>
+        </div>
+        <div class="uav-item-settings">
+          <div class="uav-settings-name">
+            <h3>Максимальна дальність польоту, км</h3>
+          </div>
+          <div class="uav-settings-field">
+            <input
+            name="maxDistance"
+            type="number"
+            [(ngModel)]="uav.maxDistance"
+            #maxDistance="ngModel"
+            required
+            [min]="0.00000001"
+            class="uav-name-input"
+            [disabled]="viewMode">
+          </div>
+        </div>
+        <div class="error-field-validation-section">
+            <div *ngIf="maxDistance.errors?.['required'] && maxDistance.touched" class="validation-text">
+              <h3>Значення є обов'язковим.</h3>
+            </div>
+            <div *ngIf="maxDistance.errors?.['min'] && maxDistance.touched" class="validation-text">
+              <h3>Значення має бути ненульовим.</h3>
+            </div>
+          </div>
+        <div class="uav-item-settings">
+          <div class="uav-settings-name">
+            <h3>Радіус розпізнавання цілі камерою, км</h3>
+          </div>
+          <div class="uav-settings-field">
+            <input
+            name="maxRecognitionDistance"
+            type="number"
+            [(ngModel)]="uav.maxRecognitionDistance"
+            #maxRecognitionDistance="ngModel"
+            required
+            [min]="0.00000001"
+            class="uav-name-input"
+            [disabled]="viewMode">
+          </div>
+        </div>
+        <div class="error-field-validation-section">
+            <div *ngIf="maxRecognitionDistance.errors?.['required'] && maxRecognitionDistance.touched" class="validation-text">
+              <h3>Значення є обов'язковим.</h3>
+            </div>
+            <div *ngIf="maxRecognitionDistance.errors?.['min'] && maxRecognitionDistance.touched" class="validation-text">
+              <h3>Значення має бути ненульовим.</h3>
+            </div>
+          </div>
+      </div>
+      <hr class="uav-item-line">
+    } @empty {
+      <div class="no-uavs-title-section">
+        <h2>Не додано жодного БПЛА</h2>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="progress-bar">
+  @for (stage of stages; track stage.id) {
+    <div [ngClass]="getStageStateClass(stage)">
+      <div class="bar-line-section"></div>
+      <div class="bar-stage-name">
+        <h3>
+          {{ stage.name }}
+        </h3>
+      </div>
+      <div class="bar-stage">
+        <div class="bar-stage-circle">
+           <i 
+              class="fa-solid fa-check circle-stage-icon"
+            ></i>
+        </div>
+      </div>
+    </div>
+  }
+</div>

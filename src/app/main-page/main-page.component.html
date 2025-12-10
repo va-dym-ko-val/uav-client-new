@@ -1,0 +1,64 @@
+<div class="main-page">
+  <div class="main-map-settings">
+     <div class="main-map">
+      <app-route-map
+        [points]="points"
+        [activeUav]="activeUav"
+        [viewMode]="viewMode"
+        (pointsUpdated)="updatePointsList($event)"
+      >
+      </app-route-map>
+    </div>
+    <div class="main-uav-list">
+      <app-uav-list
+        [uavs]="uavs"
+        [viewMode]="viewMode"
+        (uavsUpdated)="updateUavsList($event)"
+      >
+      </app-uav-list>
+    </div>
+  </div>
+  <div class="main-footer">
+    <div class="progress-footer">
+      <app-progress-footer
+        *ngIf="!viewMode"
+        [stages]="stages"
+      ></app-progress-footer>
+       <app-statistics-footer
+        *ngIf="viewMode"
+        [namedUav]="uavs"
+        [settings]="settings"
+        [resultRoutes]="results"
+      ></app-statistics-footer>
+    </div>
+    <div class="buttons-footer">
+      <div class="clear-button-section">
+        <button
+          class="clear-button"
+          (click)="clearData()"
+          *ngIf="!viewMode"
+        >
+          <h2>Очистити</h2>
+        </button>
+      </div>
+      <div class="start-button-section">
+         <button
+          class="start-button"
+          [disabled]="!calcIsAllowed"
+          (click)="startCalc()"
+          *ngIf="!viewMode"
+         >
+          <h2 *ngIf="!viewMode && !isCalcButtonClicked">Запустити</h2>
+          <i *ngIf="isCalcButtonClicked" class="fa-solid fa-circle-notch spinning-icon"></i>
+        </button>
+         <button
+          class="start-button"
+          (click)="clearData()"
+          *ngIf="viewMode"
+         >
+          <h2>Ще раз</h2>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
